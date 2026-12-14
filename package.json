@@ -1,0 +1,40 @@
+{
+  "name": "typescript-template",
+  "version": "0.1.0",
+  "description": "Gated TypeScript starter template (placeholder)",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "typescript-template": "./dist/index.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/core.d.ts",
+      "default": "./dist/core.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "lint": "oxlint src test",
+    "test": "vitest run --coverage",
+    "publint": "npm run build && publint",
+    "mutation": "stryker run"
+  },
+  "devDependencies": {
+    "@stryker-mutator/core": "10.1.1",
+    "@stryker-mutator/vitest-runner": "10.1.1",
+    "@types/node": "26.6.12",
+    "@vitest/coverage-v8": "5.1.2",
+    "oxlint": "1.97.0",
+    "publint": "0.3.25",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}
