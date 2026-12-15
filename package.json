@@ -5,27 +5,35 @@
   "license": "Apache-2.0",
   "type": "module",
   "engines": {
-    "node": ">=22"
+    "node": ">=22.13"
   },
   "bin": {
-    "typescript-template": "./dist/index.js"
+    "typescript-template": "./dist/bin.js"
   },
   "exports": {
     ".": {
-      "types": "./dist/core.d.ts",
-      "default": "./dist/core.js"
+      "types": "./dist/composition.d.ts",
+      "default": "./dist/composition.js"
     }
   },
   "files": [
-    "dist"
+    "dist",
+    "locales"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc --noEmit -p tsconfig.json",
-    "lint": "oxlint src test",
-    "test": "vitest run --coverage",
-    "publint": "npm run build && publint",
-    "mutation": "stryker run"
+    "lint": "oxlint src tests scripts",
+    "test:unit": "vitest run -c vitest.unit.config.ts --coverage",
+    "test:component": "vitest run tests/component",
+    "test:live": "vitest run tests/live",
+    "test:e2e": "npm run build && vitest run -c vitest.e2e.config.ts --coverage",
+    "test": "npm run test:unit && npm run test:component && npm run test:live && npm run test:e2e",
+    "mutation:unit": "node scripts/mutation.mjs stryker.unit.json",
+    "mutation:e2e": "node scripts/mutation.mjs stryker.e2e.json",
+    "mutation": "npm run mutation:unit && npm run mutation:e2e",
+    "arch": "node scripts/check-arch.mjs",
+    "publint": "npm run build && publint"
   },
   "devDependencies": {
     "@stryker-mutator/core": "10.1.1",

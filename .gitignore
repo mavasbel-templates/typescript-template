@@ -5,3 +5,6 @@ coverage/
 *.tsbuildinfo
 .stryker-tmp/
 reports/
+data/
+secrets.json
+stryker-setup-*.js

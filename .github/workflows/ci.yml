@@ -11,12 +11,17 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version-file: .nvmrc
           cache: npm
       - run: npm ci
       - run: npm run typecheck
       - run: npm run lint
-      - run: npm run test
+      - run: npm run arch
       - run: npm run publint
-      - run: npm run mutation
+      - run: npm run test:unit
+      - run: npm run test:component
+      - run: npm run test:live
+      - run: npm run test:e2e
+      - run: npm run mutation:unit
+      - run: npm run mutation:e2e
       - run: bash scripts/check_secrets.sh
