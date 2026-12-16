@@ -2,9 +2,9 @@
 
 Strict, gated TypeScript CLI starter in hexagonal layout; Node built-ins only at runtime.
 
-Node: the gates are verified on Node 26.13.1, pinned in `.nvmrc` (CI reads it). `engines` states
+Node: the gates are verified on Node 26.15.0, pinned in `.nvmrc` (CI reads it). `engines` states
 `>=22.13` because the runtime relies on `node:sqlite` without a flag, which Node documents from
-22.13.0; versions other than 26.13.1 have not been run against the gates.
+22.13.0; versions other than 26.15.0 have not been run against the gates.
 
 ## Quickstart
 
