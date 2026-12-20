@@ -172,15 +172,31 @@ describe("UC-TS-LLM-N1 complete (e2e)", () => {
     });
   });
 
-  it("http: the default URL is reported when unreachable", async () => {
-    expect((await cli(["complete", "--prompt", "p"], { COMPLETION_BACKEND: "http" })).err).toEqual([
-      "error: completion endpoint unreachable: http://localhost:8080/complete",
-    ]);
+  it("http: missing or empty COMPLETION_URL → 3 in en and es, while a set URL still answers", async () => {
+    const missing = { code: 3, out: [], err: ["error: missing configuration: COMPLETION_URL"] };
+    expect(await cli(["complete", "--prompt", "p"], { COMPLETION_BACKEND: "http" })).toEqual(missing);
+    expect(await cli(["complete", "--prompt", "p"], { COMPLETION_BACKEND: "http", COMPLETION_URL: "" })).toEqual(missing);
+    const missingEs = { code: 3, out: [], err: ["error: falta la configuración: COMPLETION_URL"] };
+    expect(await cli(["complete", "--prompt", "p", "--lang", "es"], { COMPLETION_BACKEND: "http" })).toEqual(missingEs);
+    expect(await cli(["complete", "--prompt", "p", "--lang", "es"], { COMPLETION_BACKEND: "http", COMPLETION_URL: "" })).toEqual(
+      missingEs,
+    );
+    expect(await cli(["complete", "--prompt", "p"], { COMPLETION_BACKEND: "http", COMPLETION_URL: `${base}/ok` })).toEqual({
+      code: 0,
+      out: ["from http"],
+      err: [],
+    });
   });
 
   it("invalid timeout, unknown backend and missing --prompt → 2", async () => {
     for (const value of ["0", "01", "abc", "1x", "x1", "-5", ""]) {
-      expect(await cli(["complete", "--prompt", "p"], { COMPLETION_BACKEND: "http", COMPLETION_TIMEOUT_MS: value })).toEqual({
+      expect(
+        await cli(["complete", "--prompt", "p"], {
+          COMPLETION_BACKEND: "http",
+          COMPLETION_URL: `${base}/ok`,
+          COMPLETION_TIMEOUT_MS: value,
+        }),
+      ).toEqual({
         code: 2,
         out: [],
         err: [`error: invalid configuration COMPLETION_TIMEOUT_MS=${value}`],

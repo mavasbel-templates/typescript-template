@@ -11,6 +11,7 @@
   "error.placeholder_missing": "missing value for placeholder {name}",
   "error.bundle_malformed": "malformed locale bundle {tag}",
   "error.config_invalid": "invalid configuration {name}={value}",
+  "error.missing_config": "missing configuration: {name}",
   "error.file_missing": "file missing: {path}",
   "error.key_invalid": "invalid key {key}",
   "error.key_missing": "missing key {key}",

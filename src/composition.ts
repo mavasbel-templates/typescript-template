@@ -19,7 +19,7 @@ import { MemoryStore } from "./adapters/memoryStore.js";
 import { SqliteSql } from "./adapters/sqliteSql.js";
 import { SystemClock } from "./adapters/systemClock.js";
 import { VaultShapeSecrets } from "./adapters/vaultShapeSecrets.js";
-import { BadInputError } from "./core/errors.js";
+import { BadInputError, MissingError } from "./core/errors.js";
 import { EN_MESSAGES, ES_MESSAGES } from "./core/messages.js";
 import { run, type Io, type Services } from "./index.js";
 import type { CompletionPort } from "./ports/completionPort.js";
@@ -53,6 +53,14 @@ function positiveInteger(env: Env, name: string, fallback: string): number {
     throw new BadInputError("error.config_invalid", { name, value });
   }
   return Number(value);
+}
+
+function required(env: Env, name: string): string {
+  const value = env[name];
+  if (value === undefined || value === "") {
+    throw new MissingError("error.missing_config", { name });
+  }
+  return value;
 }
 
 /** Builds the services; relative paths in `env` and the defaults resolve against `cwd`. */
@@ -103,7 +111,7 @@ export function compose(env: Env, io: Io, cwd: string): Services {
       fixture: () => new FixtureCompletion(path("COMPLETION_FIXTURE", "fixtures/completions.jsonl")),
       http: () =>
         new HttpCompletion(
-          env["COMPLETION_URL"] ?? "http://localhost:8080/complete",
+          required(env, "COMPLETION_URL"),
           positiveInteger(env, "COMPLETION_TIMEOUT_MS", "10000"),
         ),
     }),

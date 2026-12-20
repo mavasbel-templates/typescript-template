@@ -52,7 +52,7 @@ Every variable is optional; relative paths resolve against the working directory
 | `TOKEN_SECRET_NAME` | `TOKEN_SECRET` | Name of the HS256 key in the secrets backend |
 | `TOKEN_ISSUER`, `TOKEN_AUDIENCE` | `example-issuer`, `example-audience` | Required `iss` and `aud` |
 | `COMPLETION_BACKEND` | `fixture` | `fixture` (`COMPLETION_FIXTURE`, default `fixtures/completions.jsonl`) or `http` |
-| `COMPLETION_URL`, `COMPLETION_TIMEOUT_MS`, `COMPLETION_MODEL` | `http://localhost:8080/complete`, `10000`, `example-model` | Generic JSON POST `{model, messages, max_tokens}` → `{text, stop_reason, usage}` |
+| `COMPLETION_URL`, `COMPLETION_TIMEOUT_MS`, `COMPLETION_MODEL` | required when `COMPLETION_BACKEND=http`; `10000`, `example-model` | Generic JSON POST `{model, messages, max_tokens}` → `{text, stop_reason, usage}`; missing or empty `COMPLETION_URL` exits 3 |
 
 ## Architecture
 
