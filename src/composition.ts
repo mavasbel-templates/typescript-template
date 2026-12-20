@@ -47,8 +47,8 @@ function choose<T>(env: Env, name: string, fallback: string, factories: Readonly
   return factory();
 }
 
-function positiveInteger(env: Env, name: string, fallback: string): number {
-  const value = env[name] ?? fallback;
+function positiveInteger(env: Env, name: string): number {
+  const value = required(env, name);
   if (!/^[1-9]\d*$/.test(value)) {
     throw new BadInputError("error.config_invalid", { name, value });
   }
@@ -112,7 +112,7 @@ export function compose(env: Env, io: Io, cwd: string): Services {
       http: () =>
         new HttpCompletion(
           required(env, "COMPLETION_URL"),
-          positiveInteger(env, "COMPLETION_TIMEOUT_MS", "10000"),
+          positiveInteger(env, "COMPLETION_TIMEOUT_MS"),
         ),
     }),
   );

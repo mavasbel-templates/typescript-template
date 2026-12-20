@@ -103,12 +103,12 @@ describe("UC-TS-LLM-01 complete (e2e)", () => {
   });
 
   it("POSTs JSON to COMPLETION_URL with the model and max tokens", async () => {
-    const env = { COMPLETION_BACKEND: "http", COMPLETION_URL: `${base}/ok` };
+    const env = { COMPLETION_BACKEND: "http", COMPLETION_URL: `${base}/ok`, COMPLETION_TIMEOUT_MS: "5000" };
     expect(await cli(["complete", "--prompt", "hi"], env)).toEqual({ code: 0, out: ["from http"], err: [] });
     expect(last.method).toBe("POST");
     expect(last.headers["content-type"]).toBe("application/json");
     expect(last.body).toEqual({ model: "example-model", messages: [{ role: "user", content: "hi" }], max_tokens: 256 });
-    await cli(["complete", "--prompt", "hi"], { ...env, COMPLETION_MODEL: "model-2", COMPLETION_TIMEOUT_MS: "5000" });
+    await cli(["complete", "--prompt", "hi"], { ...env, COMPLETION_MODEL: "model-2", COMPLETION_TIMEOUT_MS: "50" });
     expect(last.body).toMatchObject({ model: "model-2" });
     const response = await compose(env, { out: () => {}, err: () => {} }, workspace()).completion.complete({
       model: "m",
@@ -156,7 +156,12 @@ describe("UC-TS-LLM-N1 complete (e2e)", () => {
 
   it("http: non-2xx → 3, malformed → 2, timeout → 3, unreachable → 3", async () => {
     const http = (path: string, extra: Record<string, string> = {}) =>
-      cli(["complete", "--prompt", "p"], { COMPLETION_BACKEND: "http", COMPLETION_URL: `${base}${path}`, ...extra });
+      cli(["complete", "--prompt", "p"], {
+        COMPLETION_BACKEND: "http",
+        COMPLETION_URL: `${base}${path}`,
+        COMPLETION_TIMEOUT_MS: "1000",
+        ...extra,
+      });
     expect(await http("/down")).toEqual({ code: 3, out: [], err: ["error: completion endpoint returned HTTP 500"] });
     expect(await http("/bad-json")).toEqual({ code: 2, out: [], err: ["error: malformed completion response"] });
     expect(await http("/bad-shape")).toEqual({ code: 2, out: [], err: ["error: malformed completion response"] });
@@ -165,7 +170,13 @@ describe("UC-TS-LLM-N1 complete (e2e)", () => {
       out: [],
       err: [`error: completion endpoint timed out: ${base}/slow`],
     });
-    expect(await cli(["complete", "--prompt", "p"], { COMPLETION_BACKEND: "http", COMPLETION_URL: "http://localhost:1/x" })).toEqual({
+    expect(
+      await cli(["complete", "--prompt", "p"], {
+        COMPLETION_BACKEND: "http",
+        COMPLETION_URL: "http://localhost:1/x",
+        COMPLETION_TIMEOUT_MS: "1000",
+      }),
+    ).toEqual({
       code: 3,
       out: [],
       err: ["error: completion endpoint unreachable: http://localhost:1/x"],
@@ -173,15 +184,43 @@ describe("UC-TS-LLM-N1 complete (e2e)", () => {
   });
 
   it("http: missing or empty COMPLETION_URL → 3 in en and es, while a set URL still answers", async () => {
+    const timeout = { COMPLETION_TIMEOUT_MS: "1000" };
     const missing = { code: 3, out: [], err: ["error: missing configuration: COMPLETION_URL"] };
-    expect(await cli(["complete", "--prompt", "p"], { COMPLETION_BACKEND: "http" })).toEqual(missing);
-    expect(await cli(["complete", "--prompt", "p"], { COMPLETION_BACKEND: "http", COMPLETION_URL: "" })).toEqual(missing);
+    expect(await cli(["complete", "--prompt", "p"], { COMPLETION_BACKEND: "http", ...timeout })).toEqual(missing);
+    expect(await cli(["complete", "--prompt", "p"], { COMPLETION_BACKEND: "http", ...timeout, COMPLETION_URL: "" })).toEqual(
+      missing,
+    );
     const missingEs = { code: 3, out: [], err: ["error: falta la configuración: COMPLETION_URL"] };
-    expect(await cli(["complete", "--prompt", "p", "--lang", "es"], { COMPLETION_BACKEND: "http" })).toEqual(missingEs);
-    expect(await cli(["complete", "--prompt", "p", "--lang", "es"], { COMPLETION_BACKEND: "http", COMPLETION_URL: "" })).toEqual(
+    expect(await cli(["complete", "--prompt", "p", "--lang", "es"], { COMPLETION_BACKEND: "http", ...timeout })).toEqual(
       missingEs,
     );
-    expect(await cli(["complete", "--prompt", "p"], { COMPLETION_BACKEND: "http", COMPLETION_URL: `${base}/ok` })).toEqual({
+    expect(
+      await cli(["complete", "--prompt", "p", "--lang", "es"], {
+        COMPLETION_BACKEND: "http",
+        ...timeout,
+        COMPLETION_URL: "",
+      }),
+    ).toEqual(missingEs);
+    expect(
+      await cli(["complete", "--prompt", "p"], { COMPLETION_BACKEND: "http", ...timeout, COMPLETION_URL: `${base}/ok` }),
+    ).toEqual({
+      code: 0,
+      out: ["from http"],
+      err: [],
+    });
+  });
+
+  it("http: missing or empty COMPLETION_TIMEOUT_MS → 3 in en and es, while URL and timeout set still answer", async () => {
+    const baseEnv = { COMPLETION_BACKEND: "http", COMPLETION_URL: `${base}/ok` };
+    const missing = { code: 3, out: [], err: ["error: missing configuration: COMPLETION_TIMEOUT_MS"] };
+    expect(await cli(["complete", "--prompt", "p"], baseEnv)).toEqual(missing);
+    expect(await cli(["complete", "--prompt", "p"], { ...baseEnv, COMPLETION_TIMEOUT_MS: "" })).toEqual(missing);
+    const missingEs = { code: 3, out: [], err: ["error: falta la configuración: COMPLETION_TIMEOUT_MS"] };
+    expect(await cli(["complete", "--prompt", "p", "--lang", "es"], baseEnv)).toEqual(missingEs);
+    expect(await cli(["complete", "--prompt", "p", "--lang", "es"], { ...baseEnv, COMPLETION_TIMEOUT_MS: "" })).toEqual(
+      missingEs,
+    );
+    expect(await cli(["complete", "--prompt", "p"], { ...baseEnv, COMPLETION_TIMEOUT_MS: "5000" })).toEqual({
       code: 0,
       out: ["from http"],
       err: [],
@@ -189,7 +228,7 @@ describe("UC-TS-LLM-N1 complete (e2e)", () => {
   });
 
   it("invalid timeout, unknown backend and missing --prompt → 2", async () => {
-    for (const value of ["0", "01", "abc", "1x", "x1", "-5", ""]) {
+    for (const value of ["0", "01", "abc", "1x", "x1", "-5"]) {
       expect(
         await cli(["complete", "--prompt", "p"], {
           COMPLETION_BACKEND: "http",

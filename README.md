@@ -37,7 +37,7 @@ messages carry names, paths and line numbers, never a secret value.
 
 ## Configuration
 
-Every variable is optional; relative paths resolve against the working directory.
+Every variable is optional unless a row marks it required; relative paths resolve against the working directory.
 `.env.example` lists the names.
 
 | Variable | Default | Meaning |
@@ -52,7 +52,9 @@ Every variable is optional; relative paths resolve against the working directory
 | `TOKEN_SECRET_NAME` | `TOKEN_SECRET` | Name of the HS256 key in the secrets backend |
 | `TOKEN_ISSUER`, `TOKEN_AUDIENCE` | `example-issuer`, `example-audience` | Required `iss` and `aud` |
 | `COMPLETION_BACKEND` | `fixture` | `fixture` (`COMPLETION_FIXTURE`, default `fixtures/completions.jsonl`) or `http` |
-| `COMPLETION_URL`, `COMPLETION_TIMEOUT_MS`, `COMPLETION_MODEL` | required when `COMPLETION_BACKEND=http`; `10000`, `example-model` | Generic JSON POST `{model, messages, max_tokens}` → `{text, stop_reason, usage}`; missing or empty `COMPLETION_URL` exits 3 |
+| `COMPLETION_URL` | required when `COMPLETION_BACKEND=http` | Generic JSON POST `{model, messages, max_tokens}` → `{text, stop_reason, usage}`; missing or empty exits 3 |
+| `COMPLETION_TIMEOUT_MS` | required when `COMPLETION_BACKEND=http` | Positive integer timeout in milliseconds, no default; missing or empty exits 3, any other non-positive-integer value exits 2 |
+| `COMPLETION_MODEL` | `example-model` | Model name sent in the request body |
 
 ## Architecture
 
@@ -76,7 +78,7 @@ One command per tier; scenario IDs `UC-TS-01`, `UC-TS-N1` and `UC-TS-<PORT>-01` 
 npm run test:unit       # tests/unit: in process, no I/O; 100 % coverage over core, ports and adapters
 npm run test:component  # tests/component: the CLI with fakes at every port
 npm run test:live       # tests/live: real file system, node:sqlite file, local node:http server, system clock
-npm run test:e2e        # tests/e2e: builds, then the real composition root + a subprocess smoke; 100 % coverage over src
+npm run test:e2e        # tests/e2e: builds, then the real composition root + a subprocess smoke; 100 % lines, branches, functions and statements over all src/**/*.ts, including src/composition.ts, src/index.ts and src/bin.ts
 ```
 
 ## Gates
@@ -90,11 +92,15 @@ npm run test:unit              # coverage thresholds 100 % (vitest.unit.config.t
 npm run test:component
 npm run test:live
 npm run test:e2e               # coverage thresholds 100 % (vitest.e2e.config.ts)
-npm run mutation:unit          # Stryker, unit tier only, break 100 (stryker.unit.json)
-npm run mutation:e2e           # Stryker, e2e tier only, break 100 (stryker.e2e.json)
-# Both mutation runs work in a disposable copy under the OS temp directory (scripts/mutation.mjs),
-# so they leave no files in the project.
+npm run mutation               # Stryker, unit+component tests kill mutants in core, ports and adapters, break 100 (stryker.config.json)
+# The mutation run works in a disposable copy under the OS temp directory (scripts/mutation.mjs),
+# so it leaves no files in the project.
 bash scripts/check_secrets.sh  # secret and absolute-path scan, 0 findings
 ```
+
+The mutation gate mutates core, ports and adapters and the unit and component suites together
+kill the mutants. The e2e tier is not mutated; its coverage gate is 100 % lines, branches,
+functions and statements over all `src/**/*.ts`, including `src/composition.ts`, `src/index.ts`
+and `src/bin.ts`.
 
 Equivalent mutants are marked inline with `// Stryker disable next-line <mutator>: <proof>`.

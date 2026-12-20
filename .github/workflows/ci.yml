@@ -22,6 +22,5 @@ jobs:
       - run: npm run test:component
       - run: npm run test:live
       - run: npm run test:e2e
-      - run: npm run mutation:unit
-      - run: npm run mutation:e2e
+      - run: npm run mutation
       - run: bash scripts/check_secrets.sh
