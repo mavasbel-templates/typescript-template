@@ -7,6 +7,7 @@ import { AppError, BadInputError, MissingError, type Vars } from "./core/errors.
 import { greet } from "./core/greet.js";
 import { DEFAULT_TAG } from "./core/i18n.js";
 import type { CompletionPort } from "./ports/completionPort.js";
+import type { GreetingUseCasesPort } from "./ports/greetingUseCasesPort.js";
 import type { LocalePort } from "./ports/localePort.js";
 import type { ObjectStorePort } from "./ports/objectStorePort.js";
 import type { SecretsPort } from "./ports/secretsPort.js";
@@ -30,6 +31,7 @@ export interface Services {
   readonly sql: SqlPort;
   readonly tokens: TokenVerifierPort;
   readonly completion: CompletionPort;
+  readonly greetings: GreetingUseCasesPort;
   readonly model: string;
 }
 
@@ -138,9 +140,32 @@ async function completeCommand(args: readonly string[], services: Services): Pro
   return [response.text];
 }
 
-async function dispatch(args: string[], services: Services, t: Translate): Promise<string[]> {
+async function greetingCommand(args: readonly string[], services: Services, tag: string): Promise<string[]> {
+  const [action, ...rest] = args;
+  if (action === "create") {
+    const name = flag(rest, "--name");
+    if (name === undefined) {
+      throw new BadInputError("error.name_missing");
+    }
+    if (withoutFlag(rest, "--name").length > 0) {
+      throw usage();
+    }
+    return [JSON.stringify(await services.greetings.createGreeting({ name, lang: tag }))];
+  }
+  if (action === "get" && rest.length === 1) {
+    return [JSON.stringify(await services.greetings.getGreeting(rest[0] as string))];
+  }
+  if (action === "list" && rest.length === 0) {
+    return [JSON.stringify(await services.greetings.listGreetings())];
+  }
+  throw usage();
+}
+
+async function dispatch(args: string[], services: Services, t: Translate, tag: string): Promise<string[]> {
   const [command, ...rest] = args;
   switch (command) {
+    case "greeting":
+      return greetingCommand(rest, services, tag);
     case "store":
       return storeCommand(rest, services.store, t);
     case "secret":
@@ -166,7 +191,7 @@ export async function run(argv: readonly string[], services: Services, io: Io): 
   try {
     const lang = flag(argv, "--lang");
     tag = services.locale.negotiate(lang === undefined ? services.languages : [lang, ...services.languages]);
-    for (const line of await dispatch(withoutFlag(argv, "--lang"), services, t)) {
+    for (const line of await dispatch(withoutFlag(argv, "--lang"), services, t, tag)) {
       io.out(line);
     }
     return 0;

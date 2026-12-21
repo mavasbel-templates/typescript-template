@@ -4,7 +4,7 @@
   "store.deleted": "deleted {key}",
   "secret.masked": "{name}={value}",
   "object.meta": "{contentType} {etag}",
-  "error.usage": "usage: typescript-template [greet] --name NAME | store put KEY VALUE | store get KEY | store delete KEY | store list [PREFIX] | secret check NAME | object put BUCKET KEY BODY [TYPE] | object get BUCKET KEY | sql exec SQL [PARAM...] | sql query SQL [PARAM...] | token verify TOKEN | complete --prompt TEXT; global: --lang TAG",
+  "error.usage": "usage: typescript-template [greet] --name NAME | store put KEY VALUE | store get KEY | store delete KEY | store list [PREFIX] | secret check NAME | object put BUCKET KEY BODY [TYPE] | object get BUCKET KEY | sql exec SQL [PARAM...] | sql query SQL [PARAM...] | token verify TOKEN | complete --prompt TEXT | greeting create --name NAME | greeting get ID | greeting list; global: --lang TAG",
   "error.name_missing": "missing required flag --name <value>",
   "error.name_blank": "name must not be empty or blank",
   "error.translation_missing": "missing translation for key {key}",
@@ -33,5 +33,14 @@
   "error.completion_unreachable": "completion endpoint unreachable: {url}",
   "error.completion_timeout": "completion endpoint timed out: {url}",
   "error.completion_status": "completion endpoint returned HTTP {status}",
-  "error.completion_malformed": "malformed completion response"
+  "error.completion_malformed": "malformed completion response",
+  "error.greeting_missing": "greeting not found: {id}",
+  "error.greeting_invalid": "invalid greeting field {field}",
+  "error.id_invalid": "invalid greeting id {id}",
+  "error.json_malformed": "malformed JSON body",
+  "error.not_found": "not found: {path}",
+  "error.method_not_allowed": "method not allowed: {method}",
+  "error.internal": "internal error",
+  "error.persistence_failed": "persistence error: {reason}",
+  "error.migration_failed": "migration failed: {reason}"
 }

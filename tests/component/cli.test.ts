@@ -4,12 +4,14 @@
 
 import { describe, expect, it } from "vitest";
 import { MemoryLocale } from "../../src/adapters/memoryLocale.js";
+import { GreetingService } from "../../src/application/greetingService.js";
 import { MemoryObjectStore } from "../../src/adapters/memoryObjectStore.js";
 import { MemoryStore } from "../../src/adapters/memoryStore.js";
 import type { CompletionRequest } from "../../src/core/completion.js";
 import { DeniedError, MissingError } from "../../src/core/errors.js";
 import { EN_MESSAGES } from "../../src/core/messages.js";
 import { Secret } from "../../src/core/secret.js";
+import { MemoryPersistence } from "../../src/persistence/memoryPersistence.js";
 import { run, type Services } from "../../src/index.js";
 import type { SqlValue } from "../../src/ports/sqlPort.js";
 
@@ -23,8 +25,9 @@ interface Result {
 
 function fakes(overrides: Partial<Services> = {}): Services {
   const requests: CompletionRequest[] = [];
+  const locale = new MemoryLocale({ en: EN_MESSAGES, es: ES });
   return {
-    locale: new MemoryLocale({ en: EN_MESSAGES, es: ES }),
+    locale,
     languages: [],
     store: new MemoryStore(),
     secrets: {
@@ -60,6 +63,13 @@ function fakes(overrides: Partial<Services> = {}): Services {
         return { text: `reply via ${request.model}`, stopReason: "end_turn", usage: { inputTokens: 1, outputTokens: 1 } };
       },
     },
+    greetings: new GreetingService({
+      persistence: new MemoryPersistence(),
+      locale,
+      ids: { newId: () => "g-1" },
+      clock: { nowSeconds: () => 1_000 },
+      languages: [],
+    }),
     model: "example-model",
     ...overrides,
   };
@@ -210,5 +220,46 @@ describe("UC-TS-LLM-N1 complete (component)", () => {
       store: { ...new MemoryStore(), get: () => { throw new Error("boom"); } } as unknown as Services["store"],
     });
     await expect(cli(["store", "get", "k"], broken)).rejects.toThrow("boom");
+  });
+});
+
+describe("UC-TS-PERSIST-01 greeting commands (component)", () => {
+  it("create, get and list return JSON records through the greeting use-case boundary", async () => {
+    const services = fakes();
+    const created = await cli(["greeting", "create", "--name", "  Ada "], services);
+    expect(created.code).toBe(0);
+    expect(JSON.parse(created.out[0] as string)).toEqual({
+      id: "g-1",
+      name: "Ada",
+      locale: "en",
+      message: "Hello, Ada!",
+      createdAt: "1970-01-01T00:16:40.000Z",
+    });
+    expect((await cli(["greeting", "get", "g-1"], services)).out).toEqual(created.out);
+    expect((await cli(["greeting", "list"], services)).out).toEqual([`[${created.out[0] as string}]`]);
+    const spanish = await cli(["greeting", "create", "--name", "Ada", "--lang", "es"], fakes());
+    expect(JSON.parse(spanish.out[0] as string)).toMatchObject({ locale: "es", message: "¡Hola, Ada!" });
+  });
+});
+
+describe("UC-TS-PERSIST-N1 greeting commands (component)", () => {
+  it("reports blank name, missing flag, missing id, invalid id and bad arity", async () => {
+    const services = fakes();
+    expect(await cli(["greeting", "create", "--name", "  "], services)).toEqual({
+      code: 1,
+      out: [],
+      err: ["error: name must not be empty or blank"],
+    });
+    expect((await cli(["greeting", "create"], services)).err).toEqual(["error: missing required flag --name <value>"]);
+    expect((await cli(["greeting", "create", "--name", "Ada", "extra"], services)).code).toBe(2);
+    expect(await cli(["greeting", "get", "absent"], services)).toEqual({
+      code: 3,
+      out: [],
+      err: ["error: greeting not found: absent"],
+    });
+    expect((await cli(["greeting", "get", "bad id"], services)).err).toEqual(["error: invalid greeting id bad id"]);
+    for (const argv of [["greeting"], ["greeting", "get"], ["greeting", "get", "a", "b"], ["greeting", "list", "x"], ["greeting", "delete", "g-1"]]) {
+      expect((await cli(argv, services)).code).toBe(2);
+    }
   });
 });

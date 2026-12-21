@@ -7,6 +7,8 @@
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { HmacJwtVerifier } from "./adapters/hmacJwtVerifier.js";
+import { NodeHttpApi } from "./adapters/nodeHttpApi.js";
+import { RandomId } from "./adapters/randomId.js";
 import { EnvFileSecrets } from "./adapters/envFileSecrets.js";
 import { FileObjectStore } from "./adapters/fileObjectStore.js";
 import { FileStore } from "./adapters/fileStore.js";
@@ -19,11 +21,17 @@ import { MemoryStore } from "./adapters/memoryStore.js";
 import { SqliteSql } from "./adapters/sqliteSql.js";
 import { SystemClock } from "./adapters/systemClock.js";
 import { VaultShapeSecrets } from "./adapters/vaultShapeSecrets.js";
+import { GreetingService } from "./application/greetingService.js";
 import { BadInputError, MissingError } from "./core/errors.js";
 import { EN_MESSAGES, ES_MESSAGES } from "./core/messages.js";
 import { run, type Io, type Services } from "./index.js";
+import { DrizzlePersistence } from "./persistence/drizzlePersistence.js";
+import { MemoryPersistence } from "./persistence/memoryPersistence.js";
+import { MongoPersistence } from "./persistence/mongoPersistence.js";
 import type { CompletionPort } from "./ports/completionPort.js";
+import type { HttpApiPort, HttpServerHandle } from "./ports/httpApiPort.js";
 import type { LocalePort } from "./ports/localePort.js";
+import type { PersistencePort } from "./ports/persistencePort.js";
 import type { ObjectStorePort } from "./ports/objectStorePort.js";
 import type { SecretsPort } from "./ports/secretsPort.js";
 import type { StorePort } from "./ports/storePort.js";
@@ -31,6 +39,7 @@ import type { StorePort } from "./ports/storePort.js";
 export type Env = Readonly<Record<string, string | undefined>>;
 
 const LOCALES_DIR = fileURLToPath(new URL("../locales", import.meta.url));
+const MIGRATIONS_DIR = fileURLToPath(new URL("../drizzle", import.meta.url));
 
 function lazy<T>(make: () => T): () => T {
   let value: T | undefined;
@@ -63,8 +72,14 @@ function required(env: Env, name: string): string {
   return value;
 }
 
+/** Composition result: the CLI Services plus the persistence and HTTP API adapters. */
+export interface AppServices extends Services {
+  readonly persistence: PersistencePort;
+  readonly api: HttpApiPort;
+}
+
 /** Builds the services; relative paths in `env` and the defaults resolve against `cwd`. */
-export function compose(env: Env, io: Io, cwd: string): Services {
+export function compose(env: Env, io: Io, cwd: string): AppServices {
   const path = (name: string, fallback: string): string => resolve(cwd, env[name] ?? fallback);
   const locale = lazy(() =>
     choose<LocalePort>(env, "LOCALE_BACKEND", "file", {
@@ -116,11 +131,40 @@ export function compose(env: Env, io: Io, cwd: string): Services {
         ),
     }),
   );
+  const persistence = lazy(() =>
+    choose<PersistencePort>(env, "PERSISTENCE_BACKEND", "drizzle", {
+      drizzle: () =>
+        new DrizzlePersistence(
+          path("PERSISTENCE_DATABASE", "data/greetings.sqlite"),
+          path("PERSISTENCE_MIGRATIONS", MIGRATIONS_DIR),
+        ),
+      mongo: () =>
+        new MongoPersistence(
+          required(env, "MONGO_URL"),
+          env["MONGO_DB"] ?? "typescript_template",
+        ),
+      memory: () => new MemoryPersistence(),
+    }),
+  );
+  const languages = [env["APP_LOCALE"], env["LC_ALL"], env["LANG"]].filter(
+    (tag): tag is string => tag !== undefined,
+  );
+  const greetings = lazy(
+    () =>
+      new GreetingService({
+        persistence: persistence(),
+        locale: locale(),
+        ids: new RandomId(),
+        clock: new SystemClock(),
+        languages,
+      }),
+  );
+  const api = lazy(() => new NodeHttpApi(greetings(), locale(), languages));
   return {
     get locale() {
       return locale();
     },
-    languages: [env["APP_LOCALE"], env["LC_ALL"], env["LANG"]].filter((tag): tag is string => tag !== undefined),
+    languages,
     get store() {
       return store();
     },
@@ -139,6 +183,15 @@ export function compose(env: Env, io: Io, cwd: string): Services {
     get completion() {
       return completion();
     },
+    get greetings() {
+      return greetings();
+    },
+    get persistence() {
+      return persistence();
+    },
+    get api() {
+      return api();
+    },
     model: env["COMPLETION_MODEL"] ?? "example-model",
   };
 }
@@ -155,4 +208,27 @@ const consoleIo: Io = {
 /** Process entry: argv, environment and console of the running process. */
 export async function start(): Promise<void> {
   process.exitCode = await main(process.argv.slice(2), process.env, consoleIo, process.cwd());
+}
+
+function apiPort(argv: readonly string[], env: Env): number {
+  const index = argv.indexOf("--port");
+  const name = index === -1 ? "API_PORT" : "--port";
+  const value = index === -1 ? (env["API_PORT"] ?? "8080") : (argv[index + 1] ?? "");
+  if (!/^(0|[1-9]\d*)$/.test(value) || Number(value) > 65535) {
+    throw new BadInputError("error.config_invalid", { name, value });
+  }
+  return Number(value);
+}
+
+/** Starts the HTTP API on `--port` or API_PORT (default 8080) and prints the bound address. */
+export async function startApi(
+  argv: readonly string[] = process.argv.slice(2),
+  env: Env = process.env,
+  io: Io = consoleIo,
+  cwd: string = process.cwd(),
+): Promise<HttpServerHandle> {
+  const port = apiPort(argv, env);
+  const handle = await compose(env, io, cwd).api.start(port);
+  io.out(`listening on http://127.0.0.1:${handle.port}`);
+  return handle;
 }

@@ -1,14 +1,15 @@
 {
   "name": "typescript-template",
   "version": "0.1.0",
-  "description": "Gated TypeScript starter template (placeholder)",
+  "description": "Gated TypeScript hexagonal starter template with Drizzle and MongoDB persistence, Node HTTP API and CLI",
   "license": "Apache-2.0",
   "type": "module",
   "engines": {
     "node": ">=22.13"
   },
   "bin": {
-    "typescript-template": "./dist/bin.js"
+    "typescript-template": "./dist/bin.js",
+    "typescript-template-api": "./dist/server.js"
   },
   "exports": {
     ".": {
@@ -18,7 +19,8 @@
   },
   "files": [
     "dist",
-    "locales"
+    "locales",
+    "drizzle"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
@@ -26,21 +28,29 @@
     "lint": "oxlint src tests scripts",
     "test:unit": "vitest run -c vitest.unit.config.ts --coverage",
     "test:component": "vitest run tests/component",
-    "test:live": "vitest run tests/live",
-    "test:e2e": "npm run build && vitest run -c vitest.e2e.config.ts --coverage",
+    "test:live": "bash scripts/with-mongo.sh npx vitest run tests/live",
+    "test:e2e": "npm run build && bash scripts/with-mongo.sh npx vitest run -c vitest.e2e.config.ts --coverage",
     "test": "npm run test:unit && npm run test:component && npm run test:live && npm run test:e2e",
     "mutation": "node scripts/mutation.mjs stryker.config.json",
     "arch": "node scripts/check-arch.mjs",
-    "publint": "npm run build && publint"
+    "publint": "npm run build && publint",
+    "migrate": "drizzle-kit generate",
+    "serve": "npm run build && node dist/server.js",
+    "readme": "node scripts/check-readme.mjs"
   },
   "devDependencies": {
-    "@stryker-mutator/core": "10.1.1",
-    "@stryker-mutator/vitest-runner": "10.1.1",
+    "@stryker-mutator/core": "10.2.0",
+    "@stryker-mutator/vitest-runner": "10.2.0",
     "@types/node": "26.6.12",
     "@vitest/coverage-v8": "5.1.2",
+    "drizzle-kit": "0.31.11",
     "oxlint": "1.98.0",
     "publint": "0.3.25",
-    "typescript": "7.0.2",
+    "typescript": "7.1.2",
     "vitest": "5.1.2"
+  },
+  "dependencies": {
+    "drizzle-orm": "0.45.4",
+    "mongodb": "7.10.1"
   }
 }

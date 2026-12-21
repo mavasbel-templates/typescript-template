@@ -1,8 +1,11 @@
 #!/usr/bin/env node
 // Architecture gate (hexagonal): prints "arch check: ok" or each violation and exits 1.
 //  - src/core imports only src/core and never reads process or the clock;
-//  - src/ports imports only src/core;
-//  - src/adapters never import another adapter and implement exactly one port;
+//  - src/ports imports only src/core and src/ports (abstraction types only);
+//  - src/application imports only src/core, src/ports and src/application;
+//  - src/adapters modules implement exactly one port and never import another adapter, persistence or application;
+//  - src/persistence imports core, ports and persistence only, implements at most one port per module;
+//  - ORM and HTTP framework imports are allowed only in src/adapters, src/persistence and src/composition.ts;
 //  - only src/composition.ts reads process.env.
 import { readFileSync, readdirSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
@@ -14,6 +17,8 @@ const files = readdirSync(src, { recursive: true, encoding: "utf8" })
   .filter((file) => file.endsWith(".ts"))
   .map((file) => join(src, file));
 const violations = [];
+const frameworkPackages = ["drizzle-orm", "drizzle-kit", "mongodb", "node:http", "fastify", "express", "@prisma/client", "prisma", "typeorm", "better-sqlite3", "sqlite3"];
+const isFrameworkImport = (spec) => frameworkPackages.some((name) => spec === name || spec.startsWith(`${name}/`));
 
 for (const file of files) {
   const text = readFileSync(file, "utf8");
@@ -35,16 +40,34 @@ for (const file of files) {
       fail("core reads no process state and no clock");
     }
   }
-  if (layer === "ports" && (external.length > 0 || internal.some((target) => !target.startsWith("core/")))) {
-    fail("ports import core only");
+  if (layer === "ports" && (external.length > 0 || internal.some((target) => !target.startsWith("core/") && !target.startsWith("ports/")))) {
+    fail("ports import core and ports only");
+  }
+  if (layer === "application" && (external.length > 0 || internal.some((target) => !target.startsWith("core/") && !target.startsWith("ports/") && !target.startsWith("application/")))) {
+    fail("application imports core, ports and application only");
   }
   if (layer === "adapters") {
-    if (internal.some((target) => target.startsWith("adapters/"))) {
-      fail("adapters never import other adapters");
+    if (internal.some((target) => target.startsWith("adapters/") || target.startsWith("persistence/") || target.startsWith("application/"))) {
+      fail("adapters never import another adapter, persistence or application");
+    }
+    if (internal.some((target) => !target.startsWith("core/") && !target.startsWith("ports/"))) {
+      fail("adapters import core and ports only");
     }
     if ((text.match(/\bimplements\s+\w+Port\b/g) ?? []).length !== 1) {
       fail("adapter implements exactly one port");
     }
+  }
+  if (layer === "persistence") {
+    if (internal.some((target) => !target.startsWith("core/") && !target.startsWith("ports/") && !target.startsWith("persistence/"))) {
+      fail("persistence imports core, ports and persistence only");
+    }
+    if ((text.match(/\bimplements\s+\w+Port\b/g) ?? []).length > 1) {
+      fail("persistence module implements at most one port");
+    }
+  }
+  const allowedFrameworkLayer = layer === "adapters" || layer === "persistence" || name === "composition.ts";
+  if (!allowedFrameworkLayer && external.some(isFrameworkImport)) {
+    fail("ORM and HTTP framework imports belong only in adapters, persistence and composition");
   }
   if (name !== "composition.ts" && /process\.env/.test(text)) {
     fail("only composition.ts reads process.env");

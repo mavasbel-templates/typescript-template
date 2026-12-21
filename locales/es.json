@@ -4,7 +4,7 @@
   "store.deleted": "borrado {key}",
   "secret.masked": "{name}={value}",
   "object.meta": "{contentType} {etag}",
-  "error.usage": "uso: typescript-template [greet] --name NOMBRE | store put CLAVE VALOR | store get CLAVE | store delete CLAVE | store list [PREFIJO] | secret check NOMBRE | object put CUBO CLAVE CUERPO [TIPO] | object get CUBO CLAVE | sql exec SQL [PARAM...] | sql query SQL [PARAM...] | token verify TOKEN | complete --prompt TEXTO; global: --lang ETIQUETA",
+  "error.usage": "uso: typescript-template [greet] --name NOMBRE | store put CLAVE VALOR | store get CLAVE | store delete CLAVE | store list [PREFIJO] | secret check NOMBRE | object put CUBO CLAVE CUERPO [TIPO] | object get CUBO CLAVE | sql exec SQL [PARAM...] | sql query SQL [PARAM...] | token verify TOKEN | complete --prompt TEXTO | greeting create --name NOMBRE | greeting get ID | greeting list; global: --lang ETIQUETA",
   "error.name_missing": "falta la opción obligatoria --name <valor>",
   "error.name_blank": "el nombre no debe estar vacío ni en blanco",
   "error.translation_missing": "falta la traducción de la clave {key}",
@@ -33,5 +33,14 @@
   "error.completion_unreachable": "servicio de completado inaccesible: {url}",
   "error.completion_timeout": "el servicio de completado agotó el tiempo: {url}",
   "error.completion_status": "el servicio de completado devolvió HTTP {status}",
-  "error.completion_malformed": "respuesta de completado mal formada"
+  "error.completion_malformed": "respuesta de completado mal formada",
+  "error.greeting_missing": "saludo no encontrado: {id}",
+  "error.greeting_invalid": "campo de saludo no válido {field}",
+  "error.id_invalid": "id de saludo no válido {id}",
+  "error.json_malformed": "cuerpo JSON mal formado",
+  "error.not_found": "no encontrado: {path}",
+  "error.method_not_allowed": "método no permitido: {method}",
+  "error.internal": "error interno",
+  "error.persistence_failed": "error de persistencia: {reason}",
+  "error.migration_failed": "migración fallida: {reason}"
 }
