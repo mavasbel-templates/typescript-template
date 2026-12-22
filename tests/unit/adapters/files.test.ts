@@ -1,15 +1,15 @@
 import { createHash } from "node:crypto";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { addDir, addFile, fileNames, reset } from "../fakeFs.js";
+import { addDir, addFile, fileNames, reset } from "@tests/unit/fakeFs.js";
 
-vi.mock("node:fs", async () => (await import("../fakeFs.js")).fs);
+vi.mock("node:fs", async () => (await import("@tests/unit/fakeFs.js")).fs);
 
-const { EnvFileSecrets } = await import("../../../src/adapters/envFileSecrets.js");
-const { FileObjectStore } = await import("../../../src/adapters/fileObjectStore.js");
-const { FileStore } = await import("../../../src/adapters/fileStore.js");
-const { FixtureCompletion } = await import("../../../src/adapters/fixtureCompletion.js");
-const { JsonFileLocale } = await import("../../../src/adapters/jsonFileLocale.js");
-const { VaultShapeSecrets } = await import("../../../src/adapters/vaultShapeSecrets.js");
+const { EnvFileSecrets } = await import("@/adapters/envFileSecrets.js");
+const { FileObjectStore } = await import("@/adapters/fileObjectStore.js");
+const { FileStore } = await import("@/adapters/fileStore.js");
+const { FixtureCompletion } = await import("@/adapters/fixtureCompletion.js");
+const { JsonFileLocale } = await import("@/adapters/jsonFileLocale.js");
+const { VaultShapeSecrets } = await import("@/adapters/vaultShapeSecrets.js");
 
 const bytes = (text: string): Uint8Array => new TextEncoder().encode(text);
 const text = (data: Uint8Array | undefined): string | undefined =>

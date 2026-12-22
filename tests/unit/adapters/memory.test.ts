@@ -1,11 +1,11 @@
 import { createHash, createHmac } from "node:crypto";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { HmacJwtVerifier } from "../../../src/adapters/hmacJwtVerifier.js";
-import { MemoryLocale } from "../../../src/adapters/memoryLocale.js";
-import { MemoryObjectStore } from "../../../src/adapters/memoryObjectStore.js";
-import { MemoryStore } from "../../../src/adapters/memoryStore.js";
-import { SystemClock } from "../../../src/adapters/systemClock.js";
-import { Secret } from "../../../src/core/secret.js";
+import { HmacJwtVerifier } from "@/adapters/hmacJwtVerifier.js";
+import { MemoryLocale } from "@/adapters/memoryLocale.js";
+import { MemoryObjectStore } from "@/adapters/memoryObjectStore.js";
+import { MemoryStore } from "@/adapters/memoryStore.js";
+import { SystemClock } from "@/adapters/systemClock.js";
+import { Secret } from "@/core/secret.js";
 
 const bytes = (text: string): Uint8Array => new TextEncoder().encode(text);
 const b64 = (value: unknown): string => Buffer.from(JSON.stringify(value)).toString("base64url");

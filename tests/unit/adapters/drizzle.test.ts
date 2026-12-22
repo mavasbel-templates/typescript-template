@@ -23,8 +23,8 @@ vi.mock("drizzle-orm/sqlite-proxy/migrator", () => ({
   },
 }));
 
-const { DrizzlePersistence } = await import("../../../src/persistence/drizzlePersistence.js");
-import type { GreetingRecord } from "../../../src/ports/persistencePort.js";
+const { DrizzlePersistence } = await import("@/persistence/drizzlePersistence.js");
+import type { GreetingRecord } from "@/ports/persistencePort.js";
 
 const record: GreetingRecord = {
   id: "g-1",

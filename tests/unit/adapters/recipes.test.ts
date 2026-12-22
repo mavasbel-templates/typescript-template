@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { PrismaPersistence, type PrismaGreetingDelegate, type PrismaGreetingRow } from "../../../src/persistence/prismaRecipe.js";
-import { TypeOrmPersistence, type TypeOrmGreetingEntity, type TypeOrmGreetingRepository } from "../../../src/persistence/typeormRecipe.js";
-import type { GreetingRecord } from "../../../src/ports/persistencePort.js";
-import { persistenceContract } from "../../shared/persistenceContract.js";
+import { PrismaPersistence, type PrismaGreetingDelegate, type PrismaGreetingRow } from "@/persistence/prismaRecipe.js";
+import { TypeOrmPersistence, type TypeOrmGreetingEntity, type TypeOrmGreetingRepository } from "@/persistence/typeormRecipe.js";
+import type { GreetingRecord } from "@/ports/persistencePort.js";
+import { persistenceContract } from "@tests/shared/persistenceContract.js";
 
 class FakePrismaDelegate implements PrismaGreetingDelegate {
   fail = false;

@@ -7,7 +7,7 @@ import {
   parseEnvFile,
   readVaultSecret,
   splitSecretName,
-} from "../../../src/core/secret.js";
+} from "@/core/secret.js";
 
 const vault = (data: unknown): unknown => ({ "app/db": { data: { data, metadata: { version: 1 } } } });
 

@@ -1,8 +1,8 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { compose } from "../../src/composition.js";
-import { EN_MESSAGES, ES_MESSAGES } from "../../src/core/messages.js";
-import { cli, useWorkspace, write } from "./helpers.js";
+import { compose } from "@/composition.js";
+import { EN_MESSAGES, ES_MESSAGES } from "@/core/messages.js";
+import { cli, useWorkspace, write } from "@tests/e2e/helpers.js";
 
 const workspace = useWorkspace();
 const silent = { out: (): void => {}, err: (): void => {} };

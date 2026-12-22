@@ -8,7 +8,7 @@ import {
   negotiate,
   toBundle,
   type Bundle,
-} from "../../../src/core/i18n.js";
+} from "@/core/i18n.js";
 
 const bundles: Record<string, Bundle> = {
   en: { hello: "Hello, {name}!", only_en: "en" },

@@ -8,7 +8,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { afterEach, beforeEach } from "vitest";
-import { main, type Env } from "../../src/composition.js";
+import { main, type Env } from "@/composition.js";
 
 export interface Result {
   code: number;

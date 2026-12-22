@@ -12,9 +12,9 @@ import { DatabaseSync } from "node:sqlite";
 import { randomUUID } from "node:crypto";
 import { MongoClient } from "mongodb";
 import { afterAll, describe, expect, it } from "vitest";
-import { DrizzlePersistence } from "../../src/persistence/drizzlePersistence.js";
-import { MongoPersistence } from "../../src/persistence/mongoPersistence.js";
-import { persistenceContract } from "../shared/persistenceContract.js";
+import { DrizzlePersistence } from "@/persistence/drizzlePersistence.js";
+import { MongoPersistence } from "@/persistence/mongoPersistence.js";
+import { persistenceContract } from "@tests/shared/persistenceContract.js";
 
 const MIGRATIONS = fileURLToPath(new URL("../../drizzle", import.meta.url));
 const workspace = mkdtempSync(join(tmpdir(), "ts-live-persistence-"));

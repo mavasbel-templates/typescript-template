@@ -1,8 +1,8 @@
 import { createServer, type IncomingHttpHeaders, type Server } from "node:http";
 import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { compose } from "../../src/composition.js";
-import { cli, useWorkspace, write } from "./helpers.js";
+import { compose } from "@/composition.js";
+import { cli, useWorkspace, write } from "@tests/e2e/helpers.js";
 
 const workspace = useWorkspace();
 const WIRE = { text: "from http", stop_reason: "end_turn", usage: { input_tokens: 3, output_tokens: 2 } };

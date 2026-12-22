@@ -6,8 +6,8 @@
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { start } from "../../src/composition.js";
-import { useWorkspace } from "./helpers.js";
+import { start } from "@/composition.js";
+import { useWorkspace } from "@tests/e2e/helpers.js";
 
 useWorkspace();
 
@@ -24,7 +24,7 @@ describe("UC-TS-01 process entry (e2e)", () => {
   it("bin.ts runs the CLI with process.argv and the console", async () => {
     const log = vi.spyOn(console, "log").mockImplementation(() => {});
     process.argv = ["node", "bin", "--name", "Ada"];
-    await import("../../src/bin.js");
+    await import("@/bin.js");
     expect(log).toHaveBeenCalledWith("Hello, Ada!");
     expect(process.exitCode).toBe(0);
   });

@@ -8,10 +8,10 @@ import {
   MissingError,
   isRecord,
   parseJson,
-} from "../../../src/core/errors.js";
-import { greet } from "../../../src/core/greet.js";
-import { isValidKey, validateBucket, validateKey } from "../../../src/core/keys.js";
-import { EN_MESSAGES, ES_MESSAGES } from "../../../src/core/messages.js";
+} from "@/core/errors.js";
+import { greet } from "@/core/greet.js";
+import { isValidKey, validateBucket, validateKey } from "@/core/keys.js";
+import { EN_MESSAGES, ES_MESSAGES } from "@/core/messages.js";
 
 const readLocale = (tag: string): Record<string, string> =>
   JSON.parse(readFileSync(new URL(`../../../locales/${tag}.json`, import.meta.url), "utf8")) as Record<string, string>;

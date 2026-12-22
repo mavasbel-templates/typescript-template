@@ -1,8 +1,8 @@
 import { join } from "node:path";
 import { inspect } from "node:util";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { compose, type Env } from "../../src/composition.js";
-import { TOKEN_KEY, cli, segment, sign, useWorkspace, write } from "./helpers.js";
+import { compose, type Env } from "@/composition.js";
+import { TOKEN_KEY, cli, segment, sign, useWorkspace, write } from "@tests/e2e/helpers.js";
 
 const workspace = useWorkspace();
 

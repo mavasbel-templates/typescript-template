@@ -3,17 +3,17 @@
  */
 
 import { describe, expect, it } from "vitest";
-import { MemoryLocale } from "../../src/adapters/memoryLocale.js";
-import { GreetingService } from "../../src/application/greetingService.js";
-import { MemoryObjectStore } from "../../src/adapters/memoryObjectStore.js";
-import { MemoryStore } from "../../src/adapters/memoryStore.js";
-import type { CompletionRequest } from "../../src/core/completion.js";
-import { DeniedError, MissingError } from "../../src/core/errors.js";
-import { EN_MESSAGES } from "../../src/core/messages.js";
-import { Secret } from "../../src/core/secret.js";
-import { MemoryPersistence } from "../../src/persistence/memoryPersistence.js";
-import { run, type Services } from "../../src/index.js";
-import type { SqlValue } from "../../src/ports/sqlPort.js";
+import { MemoryLocale } from "@/adapters/memoryLocale.js";
+import { GreetingService } from "@/application/greetingService.js";
+import { MemoryObjectStore } from "@/adapters/memoryObjectStore.js";
+import { MemoryStore } from "@/adapters/memoryStore.js";
+import type { CompletionRequest } from "@/core/completion.js";
+import { DeniedError, MissingError } from "@/core/errors.js";
+import { EN_MESSAGES } from "@/core/messages.js";
+import { Secret } from "@/core/secret.js";
+import { MemoryPersistence } from "@/persistence/memoryPersistence.js";
+import { run, type Services } from "@/index.js";
+import type { SqlValue } from "@/ports/sqlPort.js";
 
 const ES = { greeting: "¡Hola, {name}!", "error.key_missing": "falta la clave {key}" };
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { checkAlgorithm, checkClaims, decodeToken, signatureRejected } from "../../../src/core/jwt.js";
+import { checkAlgorithm, checkClaims, decodeToken, signatureRejected } from "@/core/jwt.js";
 
 const b64 = (value: unknown): string => Buffer.from(JSON.stringify(value)).toString("base64url");
 const expected = { issuer: "example-issuer", audience: "example-audience", nowSeconds: 1000 };

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { fromWire, matchFixture, parseFixture, toWire, type CompletionRequest } from "../../../src/core/completion.js";
+import { fromWire, matchFixture, parseFixture, toWire, type CompletionRequest } from "@/core/completion.js";
 
 const wire = { text: "hi", stop_reason: "end_turn", usage: { input_tokens: 1, output_tokens: 2 } };
 const response = { text: "hi", stopReason: "end_turn", usage: { inputTokens: 1, outputTokens: 2 } };

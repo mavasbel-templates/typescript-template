@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { GreetingService } from "../../../src/application/greetingService.js";
-import { BlankNameError, MissingError } from "../../../src/core/errors.js";
-import { MemoryLocale } from "../../../src/adapters/memoryLocale.js";
-import { MemoryPersistence } from "../../../src/persistence/memoryPersistence.js";
-import type { GreetingRecord, PersistencePort } from "../../../src/ports/persistencePort.js";
+import { GreetingService } from "@/application/greetingService.js";
+import { BlankNameError, MissingError } from "@/core/errors.js";
+import { MemoryLocale } from "@/adapters/memoryLocale.js";
+import { MemoryPersistence } from "@/persistence/memoryPersistence.js";
+import type { GreetingRecord, PersistencePort } from "@/ports/persistencePort.js";
 
 const locale = new MemoryLocale({
   en: { greeting: "Hello, {name}!" },

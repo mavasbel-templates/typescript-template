@@ -20,6 +20,9 @@
     "noEmitOnError": true,
     "skipLibCheck": true,
     "paths": {
+      "@tests/*": [
+        "./tests/*"
+      ],
       "@/*": [
         "./src/*"
       ]

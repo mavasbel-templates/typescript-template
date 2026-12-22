@@ -1,16 +1,16 @@
 import { getTableColumns } from "drizzle-orm";
 import { describe, expect, it } from "vitest";
-import { RandomId } from "../../../src/adapters/randomId.js";
-import { MemoryPersistence } from "../../../src/persistence/memoryPersistence.js";
+import { RandomId } from "@/adapters/randomId.js";
+import { MemoryPersistence } from "@/persistence/memoryPersistence.js";
 import {
   failureReason,
   fromGreetingDocument,
   toGreetingDocument,
   toGreetingRecord,
   toGreetingRow,
-} from "../../../src/persistence/greetingMapper.js";
-import { greetings } from "../../../src/persistence/schema.js";
-import type { GreetingRecord } from "../../../src/ports/persistencePort.js";
+} from "@/persistence/greetingMapper.js";
+import { greetings } from "@/persistence/schema.js";
+import type { GreetingRecord } from "@/ports/persistencePort.js";
 
 const record: GreetingRecord = {
   id: "g-1",

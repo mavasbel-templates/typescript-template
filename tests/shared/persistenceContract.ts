@@ -5,7 +5,7 @@
  */
 
 import { describe, expect, it } from "vitest";
-import type { GreetingRecord, PersistencePort } from "../../src/ports/persistencePort.js";
+import type { GreetingRecord, PersistencePort } from "@/ports/persistencePort.js";
 
 export interface ContractFixture {
   readonly adapter: PersistencePort;

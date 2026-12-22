@@ -50,11 +50,11 @@ vi.mock("node:http", () => ({
   },
 }));
 
-const { NodeHttpApi } = await import("../../../src/adapters/nodeHttpApi.js");
-const { MemoryLocale } = await import("../../../src/adapters/memoryLocale.js");
-const { BadInputError, DeniedError, MissingError } = await import("../../../src/core/errors.js");
-const { GreetingService } = await import("../../../src/application/greetingService.js");
-const { MemoryPersistence } = await import("../../../src/persistence/memoryPersistence.js");
+const { NodeHttpApi } = await import("@/adapters/nodeHttpApi.js");
+const { MemoryLocale } = await import("@/adapters/memoryLocale.js");
+const { BadInputError, DeniedError, MissingError } = await import("@/core/errors.js");
+const { GreetingService } = await import("@/application/greetingService.js");
+const { MemoryPersistence } = await import("@/persistence/memoryPersistence.js");
 
 const locale = new MemoryLocale({
   en: {

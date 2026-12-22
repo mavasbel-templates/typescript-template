@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { validateGreetingId } from "../../../src/core/greeting.js";
+import { validateGreetingId } from "@/core/greeting.js";
 
 describe("UC-TS-PERSIST-01 greeting id grammar", () => {
   it("accepts letters, digits, underscores and hyphens", () => {

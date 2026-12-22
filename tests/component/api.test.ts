@@ -4,13 +4,13 @@
  */
 
 import { describe, expect, it } from "vitest";
-import { NodeHttpApi } from "../../src/adapters/nodeHttpApi.js";
-import { MemoryLocale } from "../../src/adapters/memoryLocale.js";
-import { GreetingService } from "../../src/application/greetingService.js";
-import { MissingError } from "../../src/core/errors.js";
-import { EN_MESSAGES, ES_MESSAGES } from "../../src/core/messages.js";
-import { MemoryPersistence } from "../../src/persistence/memoryPersistence.js";
-import type { PersistencePort } from "../../src/ports/persistencePort.js";
+import { NodeHttpApi } from "@/adapters/nodeHttpApi.js";
+import { MemoryLocale } from "@/adapters/memoryLocale.js";
+import { GreetingService } from "@/application/greetingService.js";
+import { MissingError } from "@/core/errors.js";
+import { EN_MESSAGES, ES_MESSAGES } from "@/core/messages.js";
+import { MemoryPersistence } from "@/persistence/memoryPersistence.js";
+import type { PersistencePort } from "@/ports/persistencePort.js";
 
 const locale = new MemoryLocale({ en: EN_MESSAGES, es: ES_MESSAGES });
 

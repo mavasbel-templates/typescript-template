@@ -11,14 +11,14 @@ import { request as httpRequest } from "node:http";
 import { join } from "node:path";
 import { MongoClient } from "mongodb";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { MemoryLocale } from "../../src/adapters/memoryLocale.js";
-import { NodeHttpApi } from "../../src/adapters/nodeHttpApi.js";
-import { compose, startApi, type Env } from "../../src/composition.js";
-import { DeniedError } from "../../src/core/errors.js";
-import { EN_MESSAGES } from "../../src/core/messages.js";
-import { failureReason } from "../../src/persistence/greetingMapper.js";
-import type { GreetingUseCasesPort } from "../../src/ports/greetingUseCasesPort.js";
-import { cli, useWorkspace, write } from "./helpers.js";
+import { MemoryLocale } from "@/adapters/memoryLocale.js";
+import { NodeHttpApi } from "@/adapters/nodeHttpApi.js";
+import { compose, startApi, type Env } from "@/composition.js";
+import { DeniedError } from "@/core/errors.js";
+import { EN_MESSAGES } from "@/core/messages.js";
+import { failureReason } from "@/persistence/greetingMapper.js";
+import type { GreetingUseCasesPort } from "@/ports/greetingUseCasesPort.js";
+import { cli, useWorkspace, write } from "@tests/e2e/helpers.js";
 
 const MONGO_URL = process.env["MONGO_TEST_URL"];
 if (MONGO_URL === undefined || MONGO_URL === "") {
@@ -386,7 +386,7 @@ describe("UC-TS-API-01 HTTP API through the real composition root (e2e)", () => 
     process.argv = ["node", "server", "--port", "0"];
     process.env["PERSISTENCE_BACKEND"] = "memory";
     try {
-      const entry = await import("../../src/server.js");
+      const entry = await import("@/server.js");
       expect(log).toHaveBeenCalledWith(`listening on http://127.0.0.1:${entry.handle.port}`);
       await entry.handle.close();
     } finally {
@@ -409,7 +409,7 @@ describe("UC-TS-PERSIST-01 Prisma and TypeORM recipe adapters (e2e)", () => {
       readonly message: string;
       readonly createdAt: string;
     }>();
-    const { PrismaPersistence } = await import("../../src/persistence/prismaRecipe.js");
+    const { PrismaPersistence } = await import("@/persistence/prismaRecipe.js");
     const prisma = new PrismaPersistence({
       findUnique: async ({ where }) => rows.get(where.id) ?? null,
       findMany: async ({ orderBy }) => [...rows.values()].sort((left, right) => (orderBy.id === "asc" ? 1 : -1) * left.id.localeCompare(right.id)),
@@ -444,7 +444,7 @@ describe("UC-TS-PERSIST-01 Prisma and TypeORM recipe adapters (e2e)", () => {
     await expect(failingPrisma.list()).rejects.toMatchObject({ key: "error.persistence_failed" });
 
     const entities = new Map<string, typeof sample>();
-    const { TypeOrmPersistence } = await import("../../src/persistence/typeormRecipe.js");
+    const { TypeOrmPersistence } = await import("@/persistence/typeormRecipe.js");
     const typeorm = new TypeOrmPersistence({
       save: async (entity) => {
         entities.set(entity.id, entity);

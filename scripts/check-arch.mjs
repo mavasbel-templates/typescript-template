@@ -17,6 +17,15 @@ const files = readdirSync(src, { recursive: true, encoding: "utf8" })
   .filter((file) => file.endsWith(".ts"))
   .map((file) => join(src, file));
 const violations = [];
+const codeDirs = ["src", "tests", "scripts"];
+for (const dir of codeDirs) {
+  for (const file of readdirSync(join(root, dir), { recursive: true, encoding: "utf8" }).filter((name) => name.endsWith(".ts") || name.endsWith(".mjs") || name.endsWith(".js"))) {
+    const text = readFileSync(join(root, dir, file), "utf8");
+    if (/\b(?:from|import)\s*\(?\s*["']\./.test(text)) {
+      violations.push(`${dir}/${file}: relative import forbidden; use @/ or @tests/ aliases`);
+    }
+  }
+}
 const frameworkPackages = ["drizzle-orm", "drizzle-kit", "mongodb", "node:http", "fastify", "express", "@prisma/client", "prisma", "typeorm", "better-sqlite3", "sqlite3"];
 const isFrameworkImport = (spec) => frameworkPackages.some((name) => spec === name || spec.startsWith(`${name}/`));
 

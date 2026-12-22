@@ -2,8 +2,8 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { compose } from "../../src/composition.js";
-import { cli, useWorkspace, write } from "./helpers.js";
+import { compose } from "@/composition.js";
+import { cli, useWorkspace, write } from "@tests/e2e/helpers.js";
 
 const workspace = useWorkspace();
 const sha = (text: string): string => createHash("sha256").update(text).digest("hex");

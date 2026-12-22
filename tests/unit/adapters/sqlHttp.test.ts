@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { HttpCompletion } from "../../../src/adapters/httpCompletion.js";
-import { SqliteSql } from "../../../src/adapters/sqliteSql.js";
+import { HttpCompletion } from "@/adapters/httpCompletion.js";
+import { SqliteSql } from "@/adapters/sqliteSql.js";
 
 const wire = { text: "hi", stop_reason: "end_turn", usage: { input_tokens: 1, output_tokens: 2 } };
 const request = { model: "m", messages: [{ role: "user", content: "a" }], maxTokens: 3 };

@@ -83,8 +83,8 @@ const mongoMock = vi.hoisted(() => {
 
 vi.mock("mongodb", () => ({ MongoClient: mongoMock.MongoClient }));
 
-const { MongoPersistence } = await import("../../../src/persistence/mongoPersistence.js");
-import type { GreetingRecord } from "../../../src/ports/persistencePort.js";
+const { MongoPersistence } = await import("@/persistence/mongoPersistence.js");
+import type { GreetingRecord } from "@/ports/persistencePort.js";
 
 const record: GreetingRecord = {
   id: "g-1",

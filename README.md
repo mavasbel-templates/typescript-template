@@ -37,7 +37,7 @@ Classes and modules follow the hexagonal dependency rule: `core` depends on noth
 
 `npm run arch` (`scripts/check-arch.mjs`) enforces these rules, including that ORM and HTTP framework imports appear only in `src/adapters`, `src/persistence` and `src/composition.ts`; it currently reports `arch check: ok (48 files)`.
 
-Source imports use the `@/` alias (`@/…` → `src/…`); `npm run arch` rejects relative imports in `src/`. The compiled `dist/` tree is rewritten to relative specifiers by `scripts/rewrite-imports.mjs` during `npm run build`.
+Source imports use the `@/` alias (`@/…` → `src/…`); `npm run arch` rejects relative imports in `src/`, `tests/` and `scripts/` (`@tests/` maps to `tests/`). The compiled `dist/` tree is rewritten to relative specifiers by `scripts/rewrite-imports.mjs` during `npm run build`.
 
 ## Request and data flow
 
