@@ -18,7 +18,12 @@
     "exactOptionalPropertyTypes": true,
     "erasableSyntaxOnly": true,
     "noEmitOnError": true,
-    "skipLibCheck": true
+    "skipLibCheck": true,
+    "paths": {
+      "@/*": [
+        "./src/*"
+      ]
+    }
   },
   "include": [
     "src"

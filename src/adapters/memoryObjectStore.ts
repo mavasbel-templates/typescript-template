@@ -1,9 +1,9 @@
 /** MemoryObjectStore: objects held in a Map for the life of the process. */
 
 import { createHash } from "node:crypto";
-import { MissingError } from "../core/errors.js";
-import { validateBucket, validateKey } from "../core/keys.js";
-import type { ObjectStorePort, StoredObject } from "../ports/objectStorePort.js";
+import { MissingError } from "@/core/errors.js";
+import { validateBucket, validateKey } from "@/core/keys.js";
+import type { ObjectStorePort, StoredObject } from "@/ports/objectStorePort.js";
 
 export class MemoryObjectStore implements ObjectStorePort {
   readonly #objects = new Map<string, StoredObject>();

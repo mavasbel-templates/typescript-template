@@ -2,7 +2,7 @@
  * UC-TS-01 greeting; UC-TS-N1 blank name.
  */
 
-import { BlankNameError, type Vars } from "./errors.js";
+import { BlankNameError, type Vars } from "@/core/errors.js";
 
 export type Translate = (key: string, vars: Vars) => string;
 

@@ -4,14 +4,14 @@
  */
 
 import { MongoClient, type Collection } from "mongodb";
-import { MissingError } from "../core/errors.js";
-import type { GreetingRecord, PersistencePort } from "../ports/persistencePort.js";
+import { MissingError } from "@/core/errors.js";
+import type { GreetingRecord, PersistencePort } from "@/ports/persistencePort.js";
 import {
   failureReason,
   fromGreetingDocument,
   toGreetingDocument,
   type GreetingDocument,
-} from "./greetingMapper.js";
+} from "@/persistence/greetingMapper.js";
 
 function persistenceError(error: unknown): MissingError {
   return new MissingError("error.persistence_failed", { reason: failureReason(error) });

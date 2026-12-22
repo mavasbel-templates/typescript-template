@@ -1,7 +1,7 @@
 /** MemoryStore: keys held in a Map for the life of the process. */
 
-import { validateKey } from "../core/keys.js";
-import type { StorePort } from "../ports/storePort.js";
+import { validateKey } from "@/core/keys.js";
+import type { StorePort } from "@/ports/storePort.js";
 
 export class MemoryStore implements StorePort {
   readonly #values = new Map<string, Uint8Array>();

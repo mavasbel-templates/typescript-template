@@ -1,7 +1,9 @@
 import { coverageConfigDefaults, defineConfig } from "vitest/config";
+import { SRC_ALIAS } from "./vitest.shared.ts";
 
 /** Unit tier: 100 % over core, ports, application, adapters and persistence. */
 export default defineConfig({
+  resolve: { alias: SRC_ALIAS },
   test: {
     include: ["tests/unit/**/*.test.ts"],
     coverage: {

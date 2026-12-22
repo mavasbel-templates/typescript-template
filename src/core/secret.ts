@@ -2,7 +2,7 @@
  * Secret value object and pure parsers for the secrets file formats.
  */
 
-import { BadInputError, DeniedError, MissingError, isRecord } from "./errors.js";
+import { BadInputError, DeniedError, MissingError, isRecord } from "@/core/errors.js";
 
 /** First 4 characters + `****` when longer than 8, else `****`. */
 export function mask(value: string): string {

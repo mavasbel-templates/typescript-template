@@ -1,6 +1,6 @@
 /** MemoryPersistence: in-process PersistencePort for tests and the memory backend. */
 
-import type { GreetingRecord, PersistencePort } from "../ports/persistencePort.js";
+import type { GreetingRecord, PersistencePort } from "@/ports/persistencePort.js";
 
 export class MemoryPersistence implements PersistencePort {
   readonly #records = new Map<string, GreetingRecord>();

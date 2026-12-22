@@ -5,9 +5,9 @@
  * the subset below.
  */
 
-import { MissingError } from "../core/errors.js";
-import type { GreetingRecord, PersistencePort } from "../ports/persistencePort.js";
-import { failureReason, toGreetingRecord, toGreetingRow } from "./greetingMapper.js";
+import { MissingError } from "@/core/errors.js";
+import type { GreetingRecord, PersistencePort } from "@/ports/persistencePort.js";
+import { failureReason, toGreetingRecord, toGreetingRow } from "@/persistence/greetingMapper.js";
 
 export interface TypeOrmGreetingEntity {
   readonly id: string;

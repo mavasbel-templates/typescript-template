@@ -1,9 +1,9 @@
 /** EnvFileSecrets: secrets read from a `.env`-style file on every lookup. */
 
 import { existsSync, readFileSync } from "node:fs";
-import { MissingError } from "../core/errors.js";
-import { Secret, parseEnvFile } from "../core/secret.js";
-import type { SecretsPort } from "../ports/secretsPort.js";
+import { MissingError } from "@/core/errors.js";
+import { Secret, parseEnvFile } from "@/core/secret.js";
+import type { SecretsPort } from "@/ports/secretsPort.js";
 
 export class EnvFileSecrets implements SecretsPort {
   readonly #path: string;

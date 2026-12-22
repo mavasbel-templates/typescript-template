@@ -1,8 +1,8 @@
 /** MemoryLocale: bundles given as data at construction. */
 
-import type { Vars } from "../core/errors.js";
-import { interpolate, lookup, negotiate, type Bundle } from "../core/i18n.js";
-import type { LocalePort } from "../ports/localePort.js";
+import type { Vars } from "@/core/errors.js";
+import { interpolate, lookup, negotiate, type Bundle } from "@/core/i18n.js";
+import type { LocalePort } from "@/ports/localePort.js";
 
 export class MemoryLocale implements LocalePort {
   readonly #bundles: Readonly<Record<string, Bundle>>;

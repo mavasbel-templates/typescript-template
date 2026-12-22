@@ -6,10 +6,10 @@
 
 import { createServer, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
-import { AppError, BadInputError, isRecord, parseJson } from "../core/errors.js";
-import type { CreateGreetingInput, GreetingUseCasesPort } from "../ports/greetingUseCasesPort.js";
-import type { HttpApiPort, HttpApiRequest, HttpApiResponse, HttpServerHandle } from "../ports/httpApiPort.js";
-import type { LocalePort } from "../ports/localePort.js";
+import { AppError, BadInputError, isRecord, parseJson } from "@/core/errors.js";
+import type { CreateGreetingInput, GreetingUseCasesPort } from "@/ports/greetingUseCasesPort.js";
+import type { HttpApiPort, HttpApiRequest, HttpApiResponse, HttpServerHandle } from "@/ports/httpApiPort.js";
+import type { LocalePort } from "@/ports/localePort.js";
 
 const JSON_HEADERS = { "content-type": "application/json; charset=utf-8" };
 

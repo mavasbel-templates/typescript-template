@@ -3,7 +3,7 @@
  * Chain: exact tag → base language → default `en`.
  */
 
-import { BadInputError, MissingError, isRecord, type Vars } from "./errors.js";
+import { BadInputError, MissingError, isRecord, type Vars } from "@/core/errors.js";
 
 export type Bundle = Readonly<Record<string, string>>;
 export type BundleFor = (tag: string) => Bundle | undefined;

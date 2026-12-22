@@ -1,6 +1,6 @@
 /** LocalePort: translated messages with `{name}` placeholders. */
 
-import type { Vars } from "../core/errors.js";
+import type { Vars } from "@/core/errors.js";
 
 export interface LocalePort {
   /** Looks `key` up along the chain of `tag` (exact → base → `en`) and fills the placeholders. */

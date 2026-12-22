@@ -23,7 +23,7 @@
     "drizzle"
   ],
   "scripts": {
-    "build": "tsc -p tsconfig.json",
+    "build": "tsc -p tsconfig.json && node scripts/rewrite-imports.mjs",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "lint": "oxlint src tests scripts",
     "test:unit": "vitest run -c vitest.unit.config.ts --coverage",

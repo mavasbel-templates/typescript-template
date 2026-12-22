@@ -27,10 +27,17 @@ for (const file of files) {
   // Static (`from "x"`), side-effect (`import "x"`) and dynamic (`import("x")`) imports.
   const imports = [...text.matchAll(/\b(?:from|import)\s*\(?\s*"([^"]+)"/g)].map((match) => match[1]);
   const internal = imports
-    .filter((spec) => spec.startsWith("."))
-    .map((spec) => relative(src, resolve(dirname(file), spec)));
-  const external = imports.filter((spec) => !spec.startsWith("."));
+    .filter((spec) => spec.startsWith(".") || spec.startsWith("@/"))
+    .map((spec) =>
+      spec.startsWith("@/")
+        ? relative(src, resolve(src, spec.slice(2)))
+        : relative(src, resolve(dirname(file), spec)),
+    );
+  const external = imports.filter((spec) => !spec.startsWith(".") && !spec.startsWith("@/"));
   const fail = (rule) => violations.push(`${name}: ${rule}`);
+  if (imports.some((spec) => spec.startsWith("."))) {
+    fail("relative imports are forbidden; use @/ aliases");
+  }
 
   if (layer === "core") {
     if (external.length > 0 || internal.some((target) => !target.startsWith("core/"))) {

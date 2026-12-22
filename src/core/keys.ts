@@ -2,7 +2,7 @@
  * Store key and bucket grammar (pure).
  */
 
-import { BadInputError } from "./errors.js";
+import { BadInputError } from "@/core/errors.js";
 
 const KEY = /^[\w.-]+(?:\/[\w.-]+)*$/;
 const BUCKET = /^[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]$/;

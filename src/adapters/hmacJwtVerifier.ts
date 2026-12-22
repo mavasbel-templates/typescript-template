@@ -1,10 +1,10 @@
 /** HmacJwtVerifier: HS256 tokens verified with node:crypto HMAC and a constant-time compare. */
 
 import { createHmac, timingSafeEqual } from "node:crypto";
-import { checkAlgorithm, checkClaims, decodeToken, signatureRejected, type Claims } from "../core/jwt.js";
-import type { Secret } from "../core/secret.js";
-import type { ClockPort } from "../ports/clockPort.js";
-import type { TokenVerifierPort } from "../ports/tokenVerifierPort.js";
+import { checkAlgorithm, checkClaims, decodeToken, signatureRejected, type Claims } from "@/core/jwt.js";
+import type { Secret } from "@/core/secret.js";
+import type { ClockPort } from "@/ports/clockPort.js";
+import type { TokenVerifierPort } from "@/ports/tokenVerifierPort.js";
 
 export class HmacJwtVerifier implements TokenVerifierPort {
   readonly #secret: Secret;

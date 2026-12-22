@@ -1,6 +1,6 @@
 /** Pure greeting validation shared by the application service and adapters. */
 
-import { BadInputError } from "./errors.js";
+import { BadInputError } from "@/core/errors.js";
 
 const ID = /^[\w-]+$/;
 

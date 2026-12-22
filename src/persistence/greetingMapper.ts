@@ -1,7 +1,7 @@
 /** Mapping between the abstraction record, Drizzle rows and Mongo documents. */
 
-import type { GreetingRecord } from "../ports/persistencePort.js";
-import type { GreetingRow, NewGreetingRow } from "./schema.js";
+import type { GreetingRecord } from "@/ports/persistencePort.js";
+import type { GreetingRow, NewGreetingRow } from "@/persistence/schema.js";
 
 /** Mongo document shape: the record id is stored as `_id`. */
 export interface GreetingDocument {

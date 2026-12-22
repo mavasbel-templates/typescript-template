@@ -1,8 +1,8 @@
 /** SqliteSql: SqlPort on the built-in `node:sqlite`; the database opens on first use. */
 
 import { DatabaseSync } from "node:sqlite";
-import { BadInputError, MissingError } from "../core/errors.js";
-import type { Row, SqlPort, SqlValue } from "../ports/sqlPort.js";
+import { BadInputError, MissingError } from "@/core/errors.js";
+import type { Row, SqlPort, SqlValue } from "@/ports/sqlPort.js";
 
 export class SqliteSql implements SqlPort {
   readonly #path: string;

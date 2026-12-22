@@ -3,14 +3,14 @@
  * use cases. It depends only on core and ports.
  */
 
-import { MissingError } from "../core/errors.js";
-import { validateGreetingId } from "../core/greeting.js";
-import { greet } from "../core/greet.js";
-import type { ClockPort } from "../ports/clockPort.js";
-import type { CreateGreetingInput, GreetingUseCasesPort } from "../ports/greetingUseCasesPort.js";
-import type { IdPort } from "../ports/idPort.js";
-import type { LocalePort } from "../ports/localePort.js";
-import type { GreetingRecord, PersistencePort } from "../ports/persistencePort.js";
+import { MissingError } from "@/core/errors.js";
+import { validateGreetingId } from "@/core/greeting.js";
+import { greet } from "@/core/greet.js";
+import type { ClockPort } from "@/ports/clockPort.js";
+import type { CreateGreetingInput, GreetingUseCasesPort } from "@/ports/greetingUseCasesPort.js";
+import type { IdPort } from "@/ports/idPort.js";
+import type { LocalePort } from "@/ports/localePort.js";
+import type { GreetingRecord, PersistencePort } from "@/ports/persistencePort.js";
 
 export interface GreetingServiceDeps {
   readonly persistence: PersistencePort;

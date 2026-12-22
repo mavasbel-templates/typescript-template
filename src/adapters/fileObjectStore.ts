@@ -3,9 +3,9 @@
 import { createHash, randomUUID } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { BadInputError, MissingError, isRecord, parseJson } from "../core/errors.js";
-import { validateBucket, validateKey } from "../core/keys.js";
-import type { ObjectStorePort, StoredObject } from "../ports/objectStorePort.js";
+import { BadInputError, MissingError, isRecord, parseJson } from "@/core/errors.js";
+import { validateBucket, validateKey } from "@/core/keys.js";
+import type { ObjectStorePort, StoredObject } from "@/ports/objectStorePort.js";
 
 function writeAtomic(path: string, data: Uint8Array | string): void {
   const temp = `${path}~${randomUUID()}`;

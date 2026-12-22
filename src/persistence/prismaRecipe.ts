@@ -4,9 +4,9 @@
  * delegate (`prismaClient.greeting`) whose shape matches the subset below.
  */
 
-import { MissingError } from "../core/errors.js";
-import type { GreetingRecord, PersistencePort } from "../ports/persistencePort.js";
-import { failureReason, toGreetingRecord, toGreetingRow } from "./greetingMapper.js";
+import { MissingError } from "@/core/errors.js";
+import type { GreetingRecord, PersistencePort } from "@/ports/persistencePort.js";
+import { failureReason, toGreetingRecord, toGreetingRow } from "@/persistence/greetingMapper.js";
 
 export interface PrismaGreetingRow {
   readonly id: string;

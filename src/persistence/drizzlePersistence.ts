@@ -7,14 +7,14 @@ import { DatabaseSync } from "node:sqlite";
 import { asc, eq } from "drizzle-orm";
 import { drizzle, type SqliteRemoteDatabase } from "drizzle-orm/sqlite-proxy";
 import { migrate } from "drizzle-orm/sqlite-proxy/migrator";
-import { AppError, BadInputError, MissingError } from "../core/errors.js";
-import type { GreetingRecord, PersistencePort } from "../ports/persistencePort.js";
+import { AppError, BadInputError, MissingError } from "@/core/errors.js";
+import type { GreetingRecord, PersistencePort } from "@/ports/persistencePort.js";
 import {
   failureReason,
   toGreetingRecord,
   toGreetingRow,
-} from "./greetingMapper.js";
-import { greetings, type GreetingRow } from "./schema.js";
+} from "@/persistence/greetingMapper.js";
+import { greetings, type GreetingRow } from "@/persistence/schema.js";
 
 type DrizzleDatabase = SqliteRemoteDatabase;
 

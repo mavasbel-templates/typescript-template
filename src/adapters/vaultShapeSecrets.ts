@@ -1,9 +1,9 @@
 /** VaultShapeSecrets: a local JSON file shaped like KV-v2 read responses; no network. */
 
 import { existsSync, readFileSync } from "node:fs";
-import { MissingError, parseJson } from "../core/errors.js";
-import { Secret, checkAllowed, readVaultSecret, splitSecretName } from "../core/secret.js";
-import type { SecretsPort } from "../ports/secretsPort.js";
+import { MissingError, parseJson } from "@/core/errors.js";
+import { Secret, checkAllowed, readVaultSecret, splitSecretName } from "@/core/secret.js";
+import type { SecretsPort } from "@/ports/secretsPort.js";
 
 export class VaultShapeSecrets implements SecretsPort {
   readonly #path: string;

@@ -2,9 +2,9 @@
 
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { parseJson, type Vars } from "../core/errors.js";
-import { interpolate, lookup, negotiate, toBundle, type Bundle } from "../core/i18n.js";
-import type { LocalePort } from "../ports/localePort.js";
+import { parseJson, type Vars } from "@/core/errors.js";
+import { interpolate, lookup, negotiate, toBundle, type Bundle } from "@/core/i18n.js";
+import type { LocalePort } from "@/ports/localePort.js";
 
 export class JsonFileLocale implements LocalePort {
   readonly #dir: string;

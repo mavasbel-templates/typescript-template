@@ -1,8 +1,8 @@
 /** HttpCompletion: generic JSON POST with the global fetch and an AbortSignal timeout. */
 
-import { MissingError, parseJson } from "../core/errors.js";
-import { fromWire, toWire, type CompletionRequest, type CompletionResponse } from "../core/completion.js";
-import type { CompletionPort } from "../ports/completionPort.js";
+import { MissingError, parseJson } from "@/core/errors.js";
+import { fromWire, toWire, type CompletionRequest, type CompletionResponse } from "@/core/completion.js";
+import type { CompletionPort } from "@/ports/completionPort.js";
 
 export class HttpCompletion implements CompletionPort {
   readonly #url: string;

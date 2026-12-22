@@ -1,6 +1,6 @@
 /** GreetingUseCasesPort: framework-neutral inbound boundary for greeting operations. */
 
-import type { GreetingRecord } from "./persistencePort.js";
+import type { GreetingRecord } from "@/ports/persistencePort.js";
 
 export interface CreateGreetingInput {
   readonly name: string;

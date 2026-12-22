@@ -2,7 +2,7 @@
  * LLM-shaped completion request/response and their JSON wire form (pure).
  */
 
-import { BadInputError, MissingError, isRecord, parseJson, type Vars } from "./errors.js";
+import { BadInputError, MissingError, isRecord, parseJson, type Vars } from "@/core/errors.js";
 
 export interface Message {
   readonly role: string;

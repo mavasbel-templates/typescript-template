@@ -3,7 +3,7 @@
  * The signature itself is computed by the adapter.
  */
 
-import { BadInputError, DeniedError, isRecord, parseJson } from "./errors.js";
+import { BadInputError, DeniedError, isRecord, parseJson } from "@/core/errors.js";
 
 export type Claims = Readonly<Record<string, unknown>>;
 

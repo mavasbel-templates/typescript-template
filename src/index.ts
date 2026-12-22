@@ -3,17 +3,17 @@
  * errors to exit codes (0 ok, 1 blank name, 2 bad input, 3 missing, 4 denied).
  */
 
-import { AppError, BadInputError, MissingError, type Vars } from "./core/errors.js";
-import { greet } from "./core/greet.js";
-import { DEFAULT_TAG } from "./core/i18n.js";
-import type { CompletionPort } from "./ports/completionPort.js";
-import type { GreetingUseCasesPort } from "./ports/greetingUseCasesPort.js";
-import type { LocalePort } from "./ports/localePort.js";
-import type { ObjectStorePort } from "./ports/objectStorePort.js";
-import type { SecretsPort } from "./ports/secretsPort.js";
-import type { SqlPort } from "./ports/sqlPort.js";
-import type { StorePort } from "./ports/storePort.js";
-import type { TokenVerifierPort } from "./ports/tokenVerifierPort.js";
+import { AppError, BadInputError, MissingError, type Vars } from "@/core/errors.js";
+import { greet } from "@/core/greet.js";
+import { DEFAULT_TAG } from "@/core/i18n.js";
+import type { CompletionPort } from "@/ports/completionPort.js";
+import type { GreetingUseCasesPort } from "@/ports/greetingUseCasesPort.js";
+import type { LocalePort } from "@/ports/localePort.js";
+import type { ObjectStorePort } from "@/ports/objectStorePort.js";
+import type { SecretsPort } from "@/ports/secretsPort.js";
+import type { SqlPort } from "@/ports/sqlPort.js";
+import type { StorePort } from "@/ports/storePort.js";
+import type { TokenVerifierPort } from "@/ports/tokenVerifierPort.js";
 
 export interface Io {
   out(line: string): void;
